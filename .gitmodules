@@ -1,0 +1,3 @@
+[submodule "zebar/neosoft-zebar"]
+	path = zebar/neosoft-zebar
+	url = https://github.com/Miitto/neosoft-zebar.git
