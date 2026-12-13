@@ -80,14 +80,14 @@ gaps:
 
     # Gap between windows and the screen edge.
     outer_gap:
-        top: "45px"
+        top: "5px"
         right: "5px"
         bottom: "5px"
         left: "5px"
 
     # Gap between window and screen edge when only one tiling window
     single_window_outer_gap:
-        top: "40px"
+        top: "0px"
         right: "0px"
         bottom: "0px"
         left: "0px"
@@ -189,8 +189,7 @@ window_rules:
 
     - commands: ["move --workspace 8"] # Music
       match:
-          - window_process:
-                { regex: "Spotify|itunes|music|youtube-music-desktop-app" }
+          - window_process: { regex: "Spotify|itunes|music|youtube-music-desktop-app" }
 
     - commands: ["set-tiling"]
       match:
@@ -244,8 +243,7 @@ window_rules:
           - window_process: { equals: "BlackOps3" }
           - window_process: { equals: "CivilizationV_DX11" }
           - window_process: { equals: "stellaris" }
-          - window_process:
-                { equals: "Warhammer 40000 Space Marine 2 - Retail" }
+          - window_process: { equals: "Warhammer 40000 Space Marine 2 - Retail" }
           - window_process: { equals: "cs2" }
           - window_process: { equals: "FactoryGameSteam-Win64-Shipping" }
           - window_process: { equals: "StarCitizen" }
@@ -257,6 +255,7 @@ window_rules:
           - window_process: { equals: "Discovery-d" }
           # Other other The Finals?
           - window_process: { equals: "Discovery-e" }
+          - window_process: { equals: "PioneerGame-d" }
           - window_process: { equals: "eldenring" }
           - window_process: { equals: "DCS" }
           # Otherwise it crashes on model load.
@@ -268,6 +267,18 @@ window_rules:
           - window_process: { equals: "EscapeFromTarkov" }
           - window_process: { equals: "bf1" }
           - window_process: { equals: "BF2042" }
+          - window_process: { equals: "Overwatch" }
+          - window_process: { equals: "DeadByDaylight-Win64-Shipping" }
+          - window_process: { equals: "r5apex_dx12" }
+          - window_process: { equals: "NuclearOption" }
+          - window_process: { equals: "Vintagestory" }
+          - window_process: { equals: "REPO" }
+          - window_process: { equals: "eurotrucks2" }
+          - window_process: { equals: "WardogsClient-Win64-Shipping" }
+          - window_process: { equals: "deadlock" }
+          - window_process: { equals: "DOOMEternalx64vk" }
+          - window_process: { equals: "FlightSimulator" }
+          - window_process: { equals: "MonsterHunterWilds" }
 
           # Ignores picture-in-picture windows for browsers.
           - window_title: { regex: "[Pp]ictue.in.[Pp]icture" }
@@ -310,6 +321,16 @@ keybindings:
       bindings: ["lwin+shift+up"]
     - commands: ["move --direction down"]
       bindings: ["lwin+shift+down"]
+
+    # Swap window in direction with the next window in that direction.
+    # - commands: ["swap --direction left"]
+    #   bindings: ["lwin+alt+left"]
+    # - commands: ["swap --direction right"]
+    #   bindings: ["lwin+alt+right"]
+    # - commands: ["swap --direction up"]
+    #   bindings: ["lwin+alt+up"]
+    # - commands: ["swap --direction down"]
+    #   bindings: ["lwin+alt+down"]
 
     # Resize focused window by a percentage or pixel amount.
     - commands: ["resize --width -2%"]
