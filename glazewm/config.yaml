@@ -205,6 +205,7 @@ window_rules:
             window_title: { equals: "Find and Replace" }
           - window_process: { equals: "devenv" } # Float the VS Search
             window_title: { equals: "Search" }
+          - window_process: { equals: "df_launcher" }
 
     # Godot
     - commands: ["set-floating"]
@@ -219,14 +220,23 @@ window_rules:
           # Ignores any Zebar windows.
           - window_process: { equals: "zebar" }
 
-          - window_process: { equals: "df_launcher" }
+          # Ignores picture-in-picture windows for browsers.
+          - window_title: { regex: "[Pp]ictue.in.[Pp]icture" }
+            window_class: { regex: "Chrome_WidgetWin_1|MozillaDialogClass" }
 
+          # Ignore rules for various 3rd-party apps.
+          - window_process: { equals: "PowerToys" }
+            window_class: { regex: 'HwndWrapper\[PowerToys\.PowerAccent.*?\]' }
+          - window_process: { equals: "PowerToys" }
+            window_title: { regex: ".*? - Peek" }
+          - window_process: { equals: "Lively" }
+            window_class: { regex: "HwndWrapper" }
+
+    - commands: ["set-floating", "move --workspace 1"]
+      match:
           - window_process: { regex: "DeltaForce*+?" }
-
           - window_process: { equals: "helldivers2" }
-
           - window_process: { equals: "Raft" }
-
           - window_process: { equals: "Titanfall2" }
           - window_process: { equals: "Marvel-Win64-Shipping" }
           - window_process: { equals: "aces" }
@@ -279,18 +289,6 @@ window_rules:
           - window_process: { equals: "DOOMEternalx64vk" }
           - window_process: { equals: "FlightSimulator" }
           - window_process: { equals: "MonsterHunterWilds" }
-
-          # Ignores picture-in-picture windows for browsers.
-          - window_title: { regex: "[Pp]ictue.in.[Pp]icture" }
-            window_class: { regex: "Chrome_WidgetWin_1|MozillaDialogClass" }
-
-          # Ignore rules for various 3rd-party apps.
-          - window_process: { equals: "PowerToys" }
-            window_class: { regex: 'HwndWrapper\[PowerToys\.PowerAccent.*?\]' }
-          - window_process: { equals: "PowerToys" }
-            window_title: { regex: ".*? - Peek" }
-          - window_process: { equals: "Lively" }
-            window_class: { regex: "HwndWrapper" }
 
 binding_modes:
     - name: "test"
